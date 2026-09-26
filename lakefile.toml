@@ -23,6 +23,15 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.30.0-rc2"
 
+# Lean Atlas: dependency-graph viewer and review-cone extraction (`lake exe atlas`).
+# Only `LeanAtlas.Metadata.Attribute.Meta` is imported by the libraries, to tag the
+# main theorems with `@[formalMeta ... mainTheorem]`. Needs Lean Atlas v0.1.3 or later
+# (Lean module-system support and multi-library projects).
+[[require]]
+name = "lean-atlas"
+git = "https://github.com/banr1/lean-atlas"
+rev = "main"
+
 [[lean_lib]]
 name = "DecoupledConsensusModel"
 

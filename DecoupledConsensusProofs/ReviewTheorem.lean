@@ -21,6 +21,7 @@ public import DecoupledConsensusProofs.Bridge.GenericVocabulary
 public import DecoupledConsensusProofs.Bridge.GenericRegimes
 public import DecoupledConsensusProofs.Bridge.FinalizedLive
 public import DecoupledConsensusProofs.Generic.Lemmas
+meta import LeanAtlas.Metadata.Attribute.Meta
 
 @[expose] public section
 
@@ -74,6 +75,7 @@ theorem voteSafetyOfClients (S : Setup V) : ValidatorVoteSafety S :=
 run-scoped root collision freedom, and the whole-run slashable bound. No
 delivery, vote-target validity, authenticity, synchrony, participation, or
 faulty-weight premise is used. -/
+@[formalMeta "Leak fairness" "Current-production L1 leak fairness" mainTheorem]
 theorem leakFairness (S : Setup V) :
     LeakFairness.LeakFairnessL1CurrentProduction S :=
   LeakFairnessL1.leakFairnessL1CurrentProduction S
@@ -285,6 +287,7 @@ theorem recoveryProducesHealedState (S : Setup V) :
   exact ⟨rGST, n, m, P, hsum, hmlo, hmhi, hcarrier, hP,
     ⟨_, hboot.1⟩⟩
 
+@[formalMeta "Consensus" "Every field of the generic consensus bundle holds" mainTheorem]
 theorem concreteConsensus (S : Setup V) : Statements.Instantiation.Consensus S := by
   let gC : Internal.Output V := Protocol.get_confirmed
   let gS : Internal.Output V := Protocol.get_stable

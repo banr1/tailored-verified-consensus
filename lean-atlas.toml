@@ -1,0 +1,11 @@
+# Lean Atlas configuration (https://github.com/NyxFoundation/lean-atlas).
+# The project is split into five Lake libraries; every one of them is part of the
+# dependency graph, so the review cone of the main theorems can cross library
+# boundaries (Proofs -> Internal -> Statements -> Model).
+#
+#   lake exe atlas            # generate graph.json and start the viewer (port 5326)
+#   lake exe atlas compass    # Lean Compass reduction report for the main theorems
+
+[project]
+name = "decoupled-consensus-model"
+namespaces = ["DecoupledConsensusModel", "DecoupledConsensusStatements", "DecoupledConsensusInternal", "DecoupledConsensusProofs", "DecoupledConsensusWitnesses"]

@@ -134,6 +134,28 @@ builds the five libraries, then checks that:
 The outage witness decides five finite checks with `native_decide`, so it also
 depends on `Lean.ofReduceBool`. The review theorem does not.
 
+## Dependency graph and review cone (Lean Atlas)
+
+[Lean Atlas](https://github.com/NyxFoundation/lean-atlas) draws the dependency
+graph of the five libraries in a web viewer and, for each main theorem, extracts
+its review cone with Lean Compass: the definitions and statements that fix what
+the theorem means, with the proof-only dependencies pruned. The two main theorems
+are tagged in `DecoupledConsensusProofs/ReviewTheorem.lean` with
+`@[formalMeta ... mainTheorem]`: `concreteConsensus` and `leakFairness`.
+
+Prerequisites: Node.js 18+ and `pnpm`, in addition to the Lean toolchain.
+
+```sh
+lake exe atlas             # build, export graph.json, serve http://localhost:5326
+lake exe atlas compass     # Lean Compass reduction report for the main theorems
+```
+
+`lean-atlas.toml` lists the five libraries as project namespaces, so the review
+cone of `concreteConsensus` runs from the proofs through the internal vocabulary
+to the statements and the model. In the viewer, select a main theorem as the
+sink and switch on "Human verification targets only" to keep only its review
+cone.
+
 ## Scope and limitations
 
 [`docs/MODELING_CHOICES.md`](docs/MODELING_CHOICES.md) gives each item in full.
